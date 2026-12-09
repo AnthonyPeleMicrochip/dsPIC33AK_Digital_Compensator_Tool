@@ -1,5 +1,5 @@
 <div>
-<img src="./_source_docs/microchip-logo2.png" width="200"/>
+<img src="./compensator_tool/_source_docs/microchip-logo2.png" width="200"/>
 </div>
 
 <style>
@@ -10,7 +10,7 @@ g { color: Green }
 
 <r></r>
 This tool can be used from a GUI or from the command line. Click below for the GUI User's Guide:
-[Link to GUI User&#39;s Guide](./FILTER_CONFIG_GUI_DOCUMENTATION.md)
+[Link to GUI User&#39;s Guide](./compensator_tool/FILTER_CONFIG_GUI_DOCUMENTATION.md)
 
 # *Digital Compensator Tool User's Guide*
 
@@ -80,7 +80,7 @@ the control interrupt.
 
    With the Q31 example configuration, the GUI looks like this (action buttons at the bottom):
 
-   <img src="./_source_docs/filter_config_gui_main_window.png" width="900" alt="Filter Configuration Generator GUI with the Q31 example configuration"/>
+   <img src="./compensator_tool/_source_docs/filter_config_gui_main_window.png" width="900" alt="Filter Configuration Generator GUI with the Q31 example configuration"/>
 
 5. **Click Save Configuration** to keep your settings in a JSON file of your choice. Both
    Generate buttons also save the configuration as `<Filter Name>.json` in `compensator_tool`,
@@ -261,13 +261,13 @@ Example (configuration of the Q31 example project):
   Example without plant data:
 
 <div>
-<img src="./_source_docs/DPSK4_BUCK_Q31_Compensator_Bode_Plot _example_pdf.png" width="700"/>
+<img src="./compensator_tool/_source_docs/DPSK4_BUCK_Q31_Compensator_Bode_Plot _example_pdf.png" width="700"/>
 </div>
 
 - Example with plant data (`plant_data_file`), adding the open-loop response:
 
 <div>
-<img src="./_source_docs/DPSK4_BUCK_Q31_Compensator_Bode_Plot.png" width="700"/>
+<img src="./compensator_tool/_source_docs/DPSK4_BUCK_Q31_Compensator_Bode_Plot.png" width="700"/>
 </div>
 
 - **Coefficient header**, `<h_file_output_folder>/<h_file_name>`. It starts with a comment block (generation date, source configuration, description, sampling frequency, difference equation, pole and zero frequencies), followed by the coefficient macros. Coefficients of the Q31 example (comments shortened):
@@ -347,5 +347,5 @@ Example (configuration of the Q31 example project):
 This tool is provided for use within Microchip Technology Inc. projects. Refer to your organization's software licensing policy for usage terms.
 
 <div>
-<img src="./_source_docs/microchip-logo2.png" width="200"/>
+<img src="./compensator_tool/_source_docs/microchip-logo2.png" width="200"/>
 </div>
