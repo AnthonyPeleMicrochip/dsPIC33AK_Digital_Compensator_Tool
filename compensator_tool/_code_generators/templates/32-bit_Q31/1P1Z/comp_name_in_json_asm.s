@@ -89,7 +89,7 @@
 ; Add accumulators finalizing LDE computation
     add a                                           ; add accumulator b to accumulator a
     
-    mov.l [w0 + #normPostScaler], w6                ; load B-coefficients post bit-shift scaler value into working register
+    mov.l [w0 + #normPostScaler], w6                ; load control output post-scaler bit-shift value into working register
     sftac.l a, w6                                   ; shift accumulator A by number of bits loaded in working register
     
     sacr.l a, w4                                    ; store most recent accumulator result in working register

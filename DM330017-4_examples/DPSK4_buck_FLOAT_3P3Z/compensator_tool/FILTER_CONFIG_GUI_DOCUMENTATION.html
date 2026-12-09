@@ -189,6 +189,17 @@ pre.highlight .ss { color: #A31515 } /* Literal.String.Symbol */
 <p>New to the tool? Follow the step-by-step <em>Getting Started</em> section at the top of the <a href="./README.html">README</a>: it builds the Q31 example compensator with this GUI.</p>
 <h1 id="dspic33a-digital-compensator-tool---filter-configuration-gui-documentation"><em>dsPIC33A Digital Compensator Tool - Filter Configuration GUI Documentation</em></h1>
 <p><strong>Compensator calculation and library code generator for dsPIC33A 32-bit DSCs, in Q31 fixed-point or 32-bit floating-point format, for nPnZ compensators from 1P1Z up to 6P6Z.</strong></p>
+<div class="markdown-alert markdown-alert-warning">
+<p class="markdown-alert-title">Warning</p>
+<p><strong>Q31 fractional implementation: dual bit-shift scaling architecture</strong></p>
+<p>The Q31 library uses a <strong>dual bit-shift architecture</strong>: one bit-shift scaler for the A-terms and one for the B-terms. It also supports a normalization bit-shift at the input (pre-scaler) and at the output (post-scaler) of the compensator.</p>
+<ul>
+<li><strong>A-terms and B-terms bit-shift scaling: managed by the tool, no user action needed.</strong> The tool computes them and writes them to the coefficient header (<code>&lt;NAME&gt;_A_TERMS_BIT_SHIFT_SCALING</code>, <code>&lt;NAME&gt;_B_TERMS_BIT_SHIFT_SCALING</code>); the generated <code>&lt;name&gt;.c</code> loads them into <code>&lt;name&gt;_post_shift_A</code> and <code>&lt;name&gt;_post_shift_B</code>.</li>
+<li><strong>Input normalization bit-shift (pre-scaler): managed by the user.</strong> <code>&lt;name&gt;_pre_shift</code> (default <code>8</code>) shifts the control error input (control reference − feedback) before the filter computation.</li>
+<li><strong>Output normalization bit-shift (post-scaler): managed by the user.</strong> <code>&lt;name&gt;_post_scaler</code> (default <code>0</code>) shifts the compensator output before clamping.</li>
+<li><strong>Set <code>&lt;name&gt;_pre_shift</code> and <code>&lt;name&gt;_post_scaler</code> yourself, directly in the generated <code>&lt;name&gt;.c</code></strong>, to match your ADC and PWM scaling. "Generate Library Files" overwrites <code>&lt;name&gt;.c</code>: re-apply your values after each library regeneration. "Generate Coefficients" only rewrites the coefficient header, so the A-terms and B-terms scalers are updated automatically.</li>
+</ul>
+</div>
 <h2 id="overview"><em>Overview</em></h2>
 <p>The Filter Configuration Generator GUI is the front end of the dsPIC33A Digital Compensator Tool: a compensator calculation and library code generator for dsPIC33A 32-bit DSCs, in Q31 fixed-point or 32-bit floating-point format, for nPnZ (n-Pole n-Zero) compensators from 1P1Z up to 6P6Z. This Python/Tkinter GUI lets you create, edit and manage the compensator configuration files. It calls the <code>nPnZ_compensator.py</code> script to generate the filter coefficients and the <code>_code_generators/generate_compensator.py</code> script to generate the dsPIC33A compensator library source files (<code>.c</code>, <code>.h</code> and <code>.s</code> for Q31; <code>.c</code> and <code>.h</code> for float). The legacy Q15 format remains available in the GUI for the coefficient header only.</p>
 <h2 id="requirements"><em>Requirements</em></h2>

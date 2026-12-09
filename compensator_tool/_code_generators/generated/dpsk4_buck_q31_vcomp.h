@@ -10,7 +10,7 @@
  *  Scaling Mode:       - Error Input Pre-Normalization (bit-shift) using 3p3z_q31_comp_lib_pre_shift
  *                      - A-Term result Post-Normalization (bit-shift) using 3p3z_q31_comp_lib_post_shift_A
  *                      - B-Term result Post-Normalization (bit-shift) using 3p3z_q31_comp_lib_post_shift_B
- *                      - Output result scaler before clamping (bit-shit) using 3p3z_q31_comp_lib_post_scaler
+ *                      - Output result scaler before clamping (bit-shift) using 3p3z_q31_comp_lib_post_scaler
  * *********************************************************************************
  * User:                M24683
  * Date/Time:           23/10/2026 17:56:00

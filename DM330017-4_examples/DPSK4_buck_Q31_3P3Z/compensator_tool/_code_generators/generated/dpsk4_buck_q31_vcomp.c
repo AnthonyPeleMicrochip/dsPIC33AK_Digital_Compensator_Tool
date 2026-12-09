@@ -10,7 +10,7 @@
  *  Scaling Mode:       - Error Input Pre-Normalization (bit-shift) using 3p3z_q31_comp_lib_pre_shift
  *                      - A-Term result Post-Normalization (bit-shift) using 3p3z_q31_comp_lib_post_shift_A
  *                      - B-Term result Post-Normalization (bit-shift) using 3p3z_q31_comp_lib_post_shift_B
- *                      - Output result scaler before clamping (bit-shit) using 3p3z_q31_comp_lib_post_scaler
+ *                      - Output result scaler before clamping (bit-shift) using 3p3z_q31_comp_lib_post_scaler
  * *********************************************************************************
  * User:                M24683
  * Date/Time:           23/10/2026 17:56:00
@@ -82,7 +82,7 @@ volatile int32_t dpsk4_buck_q31_vcomp_BCoefficients [4] =
 volatile int32_t dpsk4_buck_q31_vcomp_pre_shift = 8;       // Bit-shift value used to perform input value normalization. 12-bit ADC input shifted to Q20						
 volatile int32_t dpsk4_buck_q31_vcomp_post_shift_A = DPSK4_BUCK_Q31_VCOMP_A_TERMS_BIT_SHIFT_SCALING;   // Bit-shift value A used to perform control output value backward normalization						
 volatile int32_t dpsk4_buck_q31_vcomp_post_shift_B = DPSK4_BUCK_Q31_VCOMP_B_TERMS_BIT_SHIFT_SCALING;    // Bit-shift value B used to perform control output value backward normalization						
-volatile int32_t dpsk4_buck_q31_vcomp_post_scaler = 0;     // Q31 fractional factor used to perform control output value backward normalization						
+volatile int32_t dpsk4_buck_q31_vcomp_post_scaler = 0;     // Bit-shift value used to perform control output value backward normalization (output post-scaler, applied before clamping)						
 											
 				
 // User-defined NPNZ32b_t controller data object						
@@ -111,7 +111,7 @@ volatile int dpsk4_buck_q31_vcomp_Initialize(volatile NPNZ32b_t* controller)
     controller->Filter.ptrErrorHistory = &dpsk4_buck_q31_vcomp_histories.ErrorHistory[0]; // initialize pointer to error history array
     controller->Filter.normPostShiftA = dpsk4_buck_q31_vcomp_post_shift_A; // initialize A-coefficients/single bit-shift scaler
     controller->Filter.normPostShiftB = dpsk4_buck_q31_vcomp_post_shift_B; // initialize B-coefficients/dual/post scale factor bit-shift scaler
-    controller->Filter.normPostScaler = dpsk4_buck_q31_vcomp_post_scaler; // initialize control output value normalization scaling factor
+    controller->Filter.normPostScaler = dpsk4_buck_q31_vcomp_post_scaler; // initialize control output value normalization bit-shift scaler (post-scaler)
     controller->Filter.normPreShift = dpsk4_buck_q31_vcomp_pre_shift; // initialize A-coefficients/single bit-shift scaler
     
     controller->Filter.ACoefficientsArraySize = dpsk4_buck_q31_vcomp_ACoefficients_size; // initialize A-coefficients array size

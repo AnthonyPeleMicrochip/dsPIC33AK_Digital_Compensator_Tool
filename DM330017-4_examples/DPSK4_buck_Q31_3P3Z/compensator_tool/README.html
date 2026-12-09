@@ -200,6 +200,17 @@ This tool can be used from a GUI or from the command line. Click below for the G
 <li>computes the discrete-time (Z-domain) IIR filter coefficients in <strong>Q31</strong> or <strong>float</strong> format, and plots the analog and digital Bode responses;</li>
 <li>generates the ready-to-build <strong>dsPIC33A compensator library</strong> source code for the selected filter type (<strong>1P1Z, 2P2Z, 3P3Z, 4P4Z, 5P5Z or 6P6Z</strong>): C and assembly files for Q31, C files for float.</li>
 </ul>
+<div class="markdown-alert markdown-alert-warning">
+<p class="markdown-alert-title">Warning</p>
+<p><strong>Q31 fractional implementation: dual bit-shift scaling architecture</strong></p>
+<p>The Q31 library uses a <strong>dual bit-shift architecture</strong>: one bit-shift scaler for the A-terms and one for the B-terms. It also supports a normalization bit-shift at the input (pre-scaler) and at the output (post-scaler) of the compensator.</p>
+<ul>
+<li><strong>A-terms and B-terms bit-shift scaling: managed by the tool, no user action needed.</strong> The tool computes them and writes them to the coefficient header (<code>&lt;NAME&gt;_A_TERMS_BIT_SHIFT_SCALING</code>, <code>&lt;NAME&gt;_B_TERMS_BIT_SHIFT_SCALING</code>); the generated <code>&lt;name&gt;.c</code> loads them into <code>&lt;name&gt;_post_shift_A</code> and <code>&lt;name&gt;_post_shift_B</code>.</li>
+<li><strong>Input normalization bit-shift (pre-scaler): managed by the user.</strong> <code>&lt;name&gt;_pre_shift</code> (default <code>8</code>) shifts the control error input (control reference − feedback) before the filter computation.</li>
+<li><strong>Output normalization bit-shift (post-scaler): managed by the user.</strong> <code>&lt;name&gt;_post_scaler</code> (default <code>0</code>) shifts the compensator output before clamping.</li>
+<li><strong>Set <code>&lt;name&gt;_pre_shift</code> and <code>&lt;name&gt;_post_scaler</code> yourself, directly in the generated <code>&lt;name&gt;.c</code></strong>, to match your ADC and PWM scaling. "Generate Library Files" overwrites <code>&lt;name&gt;.c</code>: re-apply your values after each library regeneration. "Generate Coefficients" only rewrites the coefficient header, so the A-terms and B-terms scalers are updated automatically.</li>
+</ul>
+</div>
 <h2 id="getting-started-your-first-compensator-with-the-gui-q31-example"><em>Getting Started: Your First Compensator with the GUI (Q31 Example)</em></h2>
 <p>This walk-through builds the 3P3Z Q31 voltage compensator of the DPSK4 buck example project
 (<code>DPSK4_buck_Q31_3P3Z</code>), from copying the tool into a project to calling the compensator in

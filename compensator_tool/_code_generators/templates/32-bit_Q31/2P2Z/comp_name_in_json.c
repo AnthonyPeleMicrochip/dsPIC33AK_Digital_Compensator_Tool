@@ -10,7 +10,7 @@
  *  Scaling Mode:       - Error Input Pre-Normalization (bit-shift) using 2p2z_q31_comp_lib_pre_shift
  *                      - A-Term result Post-Normalization (bit-shift) using 2p2z_q31_comp_lib_post_shift_A
  *                      - B-Term result Post-Normalization (bit-shift) using 2p2z_q31_comp_lib_post_shift_B
- *                      - Output result scaler before clamping (bit-shit) using 2p2z_q31_comp_lib_post_scaler
+ *                      - Output result scaler before clamping (bit-shift) using 2p2z_q31_comp_lib_post_scaler
  * *********************************************************************************
  * User:                M24683
  * Date/Time:           23/10/2026 17:56:00
@@ -84,7 +84,7 @@ volatile int32_t comp_name_in_json_BCoefficients [3] =
 volatile int32_t comp_name_in_json_pre_shift = 8;       // Bit-shift value used to perform input value normalization. 12-bit ADC input shifted to Q20						
 volatile int32_t comp_name_in_json_post_shift_A = COMP_NAME_IN_JSON_A_TERMS_BIT_SHIFT_SCALING;   // Bit-shift value A used to perform control output value backward normalization						
 volatile int32_t comp_name_in_json_post_shift_B = COMP_NAME_IN_JSON_B_TERMS_BIT_SHIFT_SCALING;    // Bit-shift value B used to perform control output value backward normalization						
-volatile int32_t comp_name_in_json_post_scaler = 0;     // Q31 fractional factor used to perform control output value backward normalization						
+volatile int32_t comp_name_in_json_post_scaler = 0;     // Bit-shift value used to perform control output value backward normalization (output post-scaler, applied before clamping)						
 											
 				
 // User-defined NPNZ32b_t controller data object						
@@ -113,7 +113,7 @@ volatile int comp_name_in_json_Initialize(volatile NPNZ32b_t* controller)
     controller->Filter.ptrErrorHistory = &comp_name_in_json_histories.ErrorHistory[0]; // initialize pointer to error history array
     controller->Filter.normPostShiftA = comp_name_in_json_post_shift_A; // initialize A-coefficients/single bit-shift scaler
     controller->Filter.normPostShiftB = comp_name_in_json_post_shift_B; // initialize B-coefficients/dual/post scale factor bit-shift scaler
-    controller->Filter.normPostScaler = comp_name_in_json_post_scaler; // initialize control output value normalization scaling factor
+    controller->Filter.normPostScaler = comp_name_in_json_post_scaler; // initialize control output value normalization bit-shift scaler (post-scaler)
     controller->Filter.normPreShift = comp_name_in_json_pre_shift; // initialize A-coefficients/single bit-shift scaler
     
     controller->Filter.ACoefficientsArraySize = comp_name_in_json_ACoefficients_size; // initialize A-coefficients array size

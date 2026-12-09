@@ -208,7 +208,7 @@ struct NPNZ_FILTER_PARAMS_s {
     volatile int32_t normPreShift;                  ///< Normalization of ADC-resolution to Q31 (R/W)
     volatile int32_t normPostShiftA;                ///< Normalization of A-term control output to Q31 (R/W)
     volatile int32_t normPostShiftB;                ///< Normalization of B-term control output to Q31 (R/W)
-    volatile int32_t normPostScaler;                ///< Control output normalization factor (Q31) (R/W)
+    volatile int32_t normPostScaler;                ///< Control output normalization bit-shift scaler (post-scaler) (R/W)
 
     // P-Term Coefficients (for plant measurements only)
     volatile int32_t PTermScaler;                   ///< Q31 P-Term Coefficient Bit-Shift Scaler (R/W)

@@ -71,7 +71,7 @@
     .equ normPreShift,                        136   ; parameter group Filter: value of input value normalization bit-shift scaler
     .equ normPostShiftA,                      140   ; parameter group Filter: value of A-term normalization bit-shift scaler
     .equ normPostShiftB,                      144   ; parameter group Filter: value of B-term normalization bit-shift scaler
-    .equ normPostScaler,                      148   ; parameter group Filter: control loop output normalization factor
+    .equ normPostScaler,                      148   ; parameter group Filter: control loop output normalization bit-shift scaler (post-scaler)
     .equ PTermScaler,                         152   ; parameter group Filter: P-Term coefficient scaler
     .equ PTermFactor,                         156   ; parameter group Filter: P-Term coefficient fractional factor
     .equ AgcScaler,                           160   ; parameter group GainControl: bit-shift scaler of Adaptive Gain Control Modulation factor

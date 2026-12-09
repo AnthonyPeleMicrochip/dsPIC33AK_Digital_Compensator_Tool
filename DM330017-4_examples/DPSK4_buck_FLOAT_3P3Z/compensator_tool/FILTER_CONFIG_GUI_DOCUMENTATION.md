@@ -11,6 +11,16 @@ New to the tool? Follow the step-by-step *Getting Started* section at the top of
 
 **Compensator calculation and library code generator for dsPIC33A 32-bit DSCs, in Q31 fixed-point or 32-bit floating-point format, for nPnZ compensators from 1P1Z up to 6P6Z.**
 
+> [!WARNING]
+> **Q31 fractional implementation: dual bit-shift scaling architecture**
+>
+> The Q31 library uses a **dual bit-shift architecture**: one bit-shift scaler for the A-terms and one for the B-terms. It also supports a normalization bit-shift at the input (pre-scaler) and at the output (post-scaler) of the compensator.
+>
+> - **A-terms and B-terms bit-shift scaling: managed by the tool, no user action needed.** The tool computes them and writes them to the coefficient header (`<NAME>_A_TERMS_BIT_SHIFT_SCALING`, `<NAME>_B_TERMS_BIT_SHIFT_SCALING`); the generated `<name>.c` loads them into `<name>_post_shift_A` and `<name>_post_shift_B`.
+> - **Input normalization bit-shift (pre-scaler): managed by the user.** `<name>_pre_shift` (default `8`) shifts the control error input (control reference − feedback) before the filter computation.
+> - **Output normalization bit-shift (post-scaler): managed by the user.** `<name>_post_scaler` (default `0`) shifts the compensator output before clamping.
+> - **Set `<name>_pre_shift` and `<name>_post_scaler` yourself, directly in the generated `<name>.c`**, to match your ADC and PWM scaling. "Generate Library Files" overwrites `<name>.c`: re-apply your values after each library regeneration. "Generate Coefficients" only rewrites the coefficient header, so the A-terms and B-terms scalers are updated automatically.
+
 ## *Overview*
 
 The Filter Configuration Generator GUI is the front end of the dsPIC33A Digital Compensator Tool: a compensator calculation and library code generator for dsPIC33A 32-bit DSCs, in Q31 fixed-point or 32-bit floating-point format, for nPnZ (n-Pole n-Zero) compensators from 1P1Z up to 6P6Z. This Python/Tkinter GUI lets you create, edit and manage the compensator configuration files. It calls the `nPnZ_compensator.py` script to generate the filter coefficients and the `_code_generators/generate_compensator.py` script to generate the dsPIC33A compensator library source files (`.c`, `.h` and `.s` for Q31; `.c` and `.h` for float). The legacy Q15 format remains available in the GUI for the coefficient header only.

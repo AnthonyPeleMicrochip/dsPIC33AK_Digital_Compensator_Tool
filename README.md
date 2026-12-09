@@ -21,6 +21,16 @@ From the pole and zero frequencies of an analog compensator design, the tool:
 - computes the discrete-time (Z-domain) IIR filter coefficients in **Q31** or **float** format, and plots the analog and digital Bode responses;
 - generates the ready-to-build **dsPIC33A compensator library** source code for the selected filter type (**1P1Z, 2P2Z, 3P3Z, 4P4Z, 5P5Z or 6P6Z**): C and assembly files for Q31, C files for float.
 
+> [!WARNING]
+> **Q31 fractional implementation: dual bit-shift scaling architecture**
+>
+> The Q31 library uses a **dual bit-shift architecture**: one bit-shift scaler for the A-terms and one for the B-terms. It also supports a normalization bit-shift at the input (pre-scaler) and at the output (post-scaler) of the compensator.
+>
+> - **A-terms and B-terms bit-shift scaling: managed by the tool, no user action needed.** The tool computes them and writes them to the coefficient header (`<NAME>_A_TERMS_BIT_SHIFT_SCALING`, `<NAME>_B_TERMS_BIT_SHIFT_SCALING`); the generated `<name>.c` loads them into `<name>_post_shift_A` and `<name>_post_shift_B`.
+> - **Input normalization bit-shift (pre-scaler): managed by the user.** `<name>_pre_shift` (default `8`) shifts the control error input (control reference − feedback) before the filter computation.
+> - **Output normalization bit-shift (post-scaler): managed by the user.** `<name>_post_scaler` (default `0`) shifts the compensator output before clamping.
+> - **Set `<name>_pre_shift` and `<name>_post_scaler` yourself, directly in the generated `<name>.c`**, to match your ADC and PWM scaling. "Generate Library Files" overwrites `<name>.c`: re-apply your values after each library regeneration. "Generate Coefficients" only rewrites the coefficient header, so the A-terms and B-terms scalers are updated automatically.
+
 ## *Getting Started: Your First Compensator with the GUI (Q31 Example)*
 
 This walk-through builds the 3P3Z Q31 voltage compensator of the DPSK4 buck example project
