@@ -1,0 +1,75 @@
+# ============================================================
+# Python
+# ============================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+*.egg
+pip-wheel-metadata/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+.env
+
+# PyInstaller (if the GUI is ever packaged; build/ and dist/ are covered below)
+*.spec
+
+# ============================================================
+# MPLAB X IDE
+# ============================================================
+# nbproject/ is tracked, except private/ (debugger serial, local paths)
+**/nbproject/private/
+**/build/
+**/dist/
+**/debug/
+**/disassembly/
+.generated_files/
+defmplabxtrace.log*
+*.map
+*.elf
+*.hex
+*.o
+*.d
+*.cof
+*.lst
+
+# MPLAB Code Analysis output
+.ca/
+
+# ============================================================
+# MPLAB for VS Code
+# ============================================================
+_build/
+out/
+# Editor/workspace settings (debugger serial numbers, local paths)
+**/.vscode/
+
+# ============================================================
+# MCC (MPLAB Code Configurator)
+# ============================================================
+mcc-manifest-autosave.yml
+
+# ============================================================
+# OS / editor clutter
+# ============================================================
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+*.swp
+*~
+.idea/
