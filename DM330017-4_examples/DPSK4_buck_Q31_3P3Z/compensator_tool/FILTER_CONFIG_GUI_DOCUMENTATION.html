@@ -2,7 +2,7 @@
         <html>
         <head>
             <meta charset="UTF-8">
-            <title>Filter Configuration Generator GUI - Documentation</title>
+            <title>dsPIC33A Digital Compensator Tool - Filter Configuration GUI Documentation</title>
             <style>
 /* From extension vscode.github */
 /*---------------------------------------------------------------------------------------------
@@ -184,12 +184,13 @@ pre.highlight .ss { color: #A31515 } /* Literal.String.Symbol */
 <img src="./_source_docs/microchip-logo2.png" width="200"/>
 </div>
 
-<p>The compensator script can also be used standalone from the command line without this GUI.
+<p>The dsPIC33A Digital Compensator Tool can also be used standalone from the command line without this GUI.
 <a href="./README.html">Link to standalone command-line User&#39;s Guide</a></p>
 <p>New to the tool? Follow the step-by-step <em>Getting Started</em> section at the top of the <a href="./README.html">README</a>: it builds the Q31 example compensator with this GUI.</p>
-<h1 id="filter-configuration-generator-gui-documentation"><em>Filter Configuration Generator GUI - Documentation</em></h1>
+<h1 id="dspic33a-digital-compensator-tool---filter-configuration-gui-documentation"><em>dsPIC33A Digital Compensator Tool - Filter Configuration GUI Documentation</em></h1>
+<p><strong>Compensator calculation and library code generator for dsPIC33A 32-bit DSCs, in Q31 fixed-point or 32-bit floating-point format, for nPnZ compensators from 1P1Z up to 6P6Z.</strong></p>
 <h2 id="overview"><em>Overview</em></h2>
-<p>The Filter Configuration Generator GUI is a Python-based graphical user interface built with Tkinter that allows users to create, edit, and manage digital filter configuration files for compensator systems. The tool is specifically designed for nPnZ (n-Pole n-Zero) filter design. It calls the <code>nPnZ_compensator.py</code> script to generate the filter coefficients and the <code>_code_generators/generate_compensator.py</code> script to generate the compensator library source files.</p>
+<p>The Filter Configuration Generator GUI is the front end of the dsPIC33A Digital Compensator Tool: a compensator calculation and library code generator for dsPIC33A 32-bit DSCs, in Q31 fixed-point or 32-bit floating-point format, for nPnZ (n-Pole n-Zero) compensators from 1P1Z up to 6P6Z. This Python/Tkinter GUI lets you create, edit and manage the compensator configuration files. It calls the <code>nPnZ_compensator.py</code> script to generate the filter coefficients and the <code>_code_generators/generate_compensator.py</code> script to generate the dsPIC33A compensator library source files (<code>.c</code>, <code>.h</code> and <code>.s</code> for Q31; <code>.c</code> and <code>.h</code> for float). The legacy Q15 format remains available in the GUI for the coefficient header only.</p>
 <h2 id="requirements"><em>Requirements</em></h2>
 <h3 id="system-requirements"><em>System Requirements</em></h3>
 <ul>
@@ -209,7 +210,7 @@ pre.highlight .ss { color: #A31515 } /* Literal.String.Symbol */
 <ul>
 <li><code>nPnZ_compensator.py</code> and its modules (<code>Qn_Fractional_lib.py</code>, <code>get_plant_from_txt.py</code>, <code>check_packages.py</code>, <code>header_gen/</code>) - The coefficient generation script (must be in the same directory)</li>
 <li><code>_code_generators/generate_compensator.py</code> and <code>_code_generators/templates/</code> - The
-    library source generator and its C templates, required by "Generate Library Files"</li>
+    dsPIC33A library source generator and its Q31 and float C templates (1P1Z to 6P6Z), required by "Generate Library Files"</li>
 </ul>
 <h2 id="installation"><em>Installation</em></h2>
 <ol>
@@ -283,7 +284,7 @@ The example below shows the GUI with the configuration of the DPSK4 Q31 example 
 <li>
 <p><strong>Filter Type</strong>: Dropdown selection for filter topology</p>
 <ul>
-<li>Options: 1P1Z, 2P2Z, 3P3Z, 4P4Z, 5P5Z, 6P6Z</li>
+<li>Options: 1P1Z, 2P2Z, 3P3Z, 4P4Z, 5P5Z, 6P6Z (each one has a dsPIC33A library template in Q31 and in float)</li>
 <li>Default: 3P3Z</li>
 <li>Selects the library template, and must match the number of zeros and poles (see Frequencies Configuration)</li>
 </ul>
@@ -361,12 +362,14 @@ The example below shows the GUI with the configuration of the DPSK4 Q31 example 
 <p><strong>Coefficient Format</strong>: Number format for filter coefficients</p>
 <ul>
 <li>
-<p>Options:</p>
+<p>dsPIC33A library formats:</p>
 <ul>
-<li><strong>float</strong>: 32-bit floating point; coefficients written with 9 significant digits</li>
-<li><strong>Q15</strong>: Fixed-point Q15 format (16-bit signed, 1 sign + 15 fractional bits). Coefficient header only: there are no Q15 library templates</li>
 <li><strong>Q31</strong>: Fixed-point Q31 format (32-bit signed, 1 sign + 31 fractional bits)</li>
+<li><strong>float</strong>: 32-bit floating point; coefficients written with 9 significant digits</li>
 </ul>
+</li>
+<li>
+<p>Legacy option: <strong>Q15</strong> (16-bit signed, 1 sign + 15 fractional bits) is still listed, but produces a coefficient header only: there is no dsPIC33A library for it</p>
 </li>
 <li>
 <p>Default: float</p>
@@ -472,7 +475,7 @@ An nPnZ filter needs the integrator pole plus <strong>n-1 zeros and n-1 poles</s
 </li>
 </ol>
 <h3 id="generate-library-files">Generate Library Files</h3>
-<p>Generates the compensator library source files from the C templates. Run this after
+<p>Generates the dsPIC33A compensator library source files (1P1Z to 6P6Z, Q31 or float) from the C templates. Run this after
 <strong>Generate Coefficients</strong>, since the generated <code>.c</code> includes the coefficient header.</p>
 <p>Performs the following actions:</p>
 <ol>
@@ -503,8 +506,8 @@ An nPnZ filter needs the integrator pole plus <strong>n-1 zeros and n-1 poles</s
 <td style="text-align: left;"><code>&lt;name&gt;.c</code>, <code>&lt;name&gt;.h</code>, <code>npnz32b_float.h</code></td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>Q15</code></td>
-<td style="text-align: left;">None: there are no Q15 library templates, the generator stops with "no template library for coefficient format 'Q15'"</td>
+<td style="text-align: left;"><code>Q15</code> (legacy)</td>
+<td style="text-align: left;">None: there is no Q15 library, the generator stops with "no template library for coefficient format 'Q15'"</td>
 </tr>
 </tbody>
 </table>
@@ -595,7 +598,7 @@ not resolve until you run Generate Coefficients.</p>
 <p>Configure filter parameters:</p>
 <ul>
 <li>Sampling Frequency: 250000 Hz (250 kHz)</li>
-<li>Coefficient Format: <code>Q15</code></li>
+<li>Coefficient Format: <code>Q31</code></li>
 </ul>
 </li>
 <li>
@@ -619,7 +622,7 @@ not resolve until you run Generate Coefficients.</p>
 </ul>
 </li>
 <li>
-<p>Q15 has no library templates, so "Generate Library Files" is not available for this example. Choose <code>Q31</code> or <code>float</code> to generate library files as well.</p>
+<p>Click "Generate Library Files" to get the dsPIC33A 3P3Z Q31 library in the Library Files Output Folder: <code>buck_converter_vmode.c</code>, <code>buck_converter_vmode.h</code>, <code>buck_converter_vmode_asm.s</code>, <code>npnz32b.h</code> and <code>npnz32b.inc</code></p>
 </li>
 </ol>
 <h3 id="example-2-modifying-an-existing-configuration"><em>Example 2: Modifying an Existing Configuration</em></h3>
@@ -634,8 +637,8 @@ not resolve until you run Generate Coefficients.</p>
 <ol>
 <li>Create base configuration with <code>float</code> format</li>
 <li>Generate coefficients</li>
-<li>Change Coefficient Format to <code>Q15</code></li>
-<li>Rename Filter Name to append <code>_q15</code></li>
+<li>Change Coefficient Format to <code>Q31</code></li>
+<li>Rename Filter Name to append <code>_q31</code></li>
 <li>Generate coefficients</li>
 <li>Compare the output files</li>
 </ol>
@@ -660,10 +663,9 @@ not resolve until you run Generate Coefficients.</p>
 <li>
 <p><strong>Coefficient Format Selection</strong>:</p>
 <ul>
-<li>Use <code>float</code> for initial design and simulation</li>
-<li>Use <code>Q15</code> for 16-bit microcontrollers (limited dynamic range; coefficient header only)</li>
-<li>Use <code>Q31</code> for 32-bit microcontrollers (better precision)</li>
-<li>Library templates exist for <code>float</code> and <code>Q31</code> only</li>
+<li>The tool targets dsPIC33A 32-bit DSCs: choose <code>Q31</code> (fixed-point library, C + assembly) or <code>float</code> (floating-point library, C)</li>
+<li>Both formats have library templates for every filter type from 1P1Z to 6P6Z</li>
+<li><code>Q15</code> is a legacy option (limited dynamic range, coefficient header only, no dsPIC33A library)</li>
 </ul>
 </li>
 <li>
@@ -699,7 +701,7 @@ not resolve until you run Generate Coefficients.</p>
 <ul>
 <li><strong>Solution</strong>: Since v2.3 the generated <code>&lt;name&gt;.c</code> defines these arrays. Remove their definitions from your application code (e.g. <code>main.c</code>)</li>
 </ul>
-<p><strong>Issue</strong>: Generated coefficients overflow in Q15 format</p>
+<p><strong>Issue</strong>: Generated coefficients overflow in the legacy Q15 format</p>
 <ul>
 <li><strong>Solution</strong>:<ul>
 <li>Reduce gain by adjusting pole/zero frequencies</li>

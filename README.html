@@ -2,7 +2,7 @@
         <html>
         <head>
             <meta charset="UTF-8">
-            <title>Digital Compensator Tool User&#x27;s Guide</title>
+            <title>dsPIC33A Digital Compensator Tool User&#x27;s Guide</title>
             <style>
 /* From extension vscode.github */
 /*---------------------------------------------------------------------------------------------
@@ -192,8 +192,14 @@ g { color: Green }
 
 <p><r></r>
 This tool can be used from a GUI or from the command line. Click below for the GUI User's Guide:
-<a href="./FILTER_CONFIG_GUI_DOCUMENTATION.html">Link to GUI User&#39;s Guide</a></p>
-<h1 id="digital-compensator-tool-users-guide"><em>Digital Compensator Tool User's Guide</em></h1>
+<a href="./compensator_tool/FILTER_CONFIG_GUI_DOCUMENTATION.html">Link to GUI User&#39;s Guide</a></p>
+<h1 id="dspic33a-digital-compensator-tool-users-guide"><em>dsPIC33A Digital Compensator Tool User's Guide</em></h1>
+<p><strong>Compensator calculation and library code generator for dsPIC33A 32-bit DSCs, in Q31 fixed-point or 32-bit floating-point format, for nPnZ compensators from 1P1Z up to 6P6Z.</strong></p>
+<p>From the pole and zero frequencies of an analog compensator design, the tool:</p>
+<ul>
+<li>computes the discrete-time (Z-domain) IIR filter coefficients in <strong>Q31</strong> or <strong>float</strong> format, and plots the analog and digital Bode responses;</li>
+<li>generates the ready-to-build <strong>dsPIC33A compensator library</strong> source code for the selected filter type (<strong>1P1Z, 2P2Z, 3P3Z, 4P4Z, 5P5Z or 6P6Z</strong>): C and assembly files for Q31, C files for float.</li>
+</ul>
 <h2 id="getting-started-your-first-compensator-with-the-gui-q31-example"><em>Getting Started: Your First Compensator with the GUI (Q31 Example)</em></h2>
 <p>This walk-through builds the 3P3Z Q31 voltage compensator of the DPSK4 buck example project
 (<code>DPSK4_buck_Q31_3P3Z</code>), from copying the tool into a project to calling the compensator in
@@ -403,7 +409,7 @@ complete code.</p>
 </li>
 </ol>
 <h2 id="summary"><em>Summary</em></h2>
-<p>This tool converts analog (S-domain) compensator designs into discrete-time (Z-domain) IIR filters for dsPIC33 DSC software.
+<p>This tool is a compensator calculation and library code generator dedicated to dsPIC33A 32-bit DSCs. It converts analog (S-domain) compensator designs into discrete-time (Z-domain) IIR filters from 1P1Z up to 6P6Z, and generates the matching dsPIC33A library code in Q31 fixed-point or 32-bit floating-point format.
 The compensator is described in a <code>JSON</code> configuration file as an integrator pole, zeros and poles, with their frequencies in Hz.
 The tool provides two scripts, both driven by the same <code>JSON</code> file and both callable from the GUI:</p>
 <ol>
@@ -420,17 +426,17 @@ The tool provides two scripts, both driven by the same <code>JSON</code> file an
 </ul>
 </li>
 <li>
-<p>A C <code>header file</code> declaring the coefficients of the equivalent IIR filter in:</p>
+<p>A C <code>header file</code> declaring the coefficients of the equivalent IIR filter in one of the two dsPIC33A formats:</p>
 <ul>
-<li>Floating point format <code>(float)</code></li>
 <li>32-bit fractional fixed point format Q31 <code>(int32_t)</code> with dual bit-shift scaling (one scaler for A terms, one for B terms)</li>
-<li>16-bit fractional fixed point format Q15 <code>(int16_t)</code> with dual bit-shift scaling</li>
+<li>32-bit floating point format <code>(float)</code></li>
+<li>(Legacy: the script can still write a 16-bit Q15 <code>(int16_t)</code> coefficient header, but there is no dsPIC33A library for it.)</li>
 </ul>
 </li>
 </ul>
 </li>
 <li>
-<p><code>_code_generators/generate_compensator.py</code> generates the compensator library source files (<code>.c</code>, <code>.h</code>, plus <code>.s</code> for Q31) from C templates, for FLOAT and Q31 formats and 1P1Z to 6P6Z filter types. The generated <code>.c</code> includes the coefficient header.</p>
+<p><code>_code_generators/generate_compensator.py</code> generates the dsPIC33A compensator library source files (<code>.c</code>, <code>.h</code>, plus <code>.s</code> for Q31) from C templates, for the Q31 and FLOAT formats and the 1P1Z to 6P6Z filter types. The generated <code>.c</code> includes the coefficient header.</p>
 </li>
 </ol>
 <p>To design several compensators, create one <code>JSON</code> file per compensator in the same <code>compensator_tool</code> folder, each with its own <code>name</code> and file names.</p>
@@ -599,7 +605,7 @@ Run them from that folder: the Bode plot (<code>./_output_docs/</code>) and plan
 <tr>
 <td style="text-align: left;"><code>coefficient_format</code></td>
 <td style="text-align: left;">Yes</td>
-<td style="text-align: left;"><code>float</code> (or <code>FLOAT</code>), <code>Q31</code> or <code>Q15</code>, case-insensitive. All three are supported for the coefficient header; library templates exist for <code>FLOAT</code> and <code>Q31</code> only.</td>
+<td style="text-align: left;"><code>Q31</code> or <code>float</code> (or <code>FLOAT</code>), case-insensitive: the two dsPIC33A library formats. <code>Q15</code> is still accepted for a legacy coefficient header only; there is no Q15 library.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>Integrator_pole</code></td>
@@ -645,7 +651,7 @@ Run them from that folder: the Bode plot (<code>./_output_docs/</code>) and plan
 </code></pre>
 <ul>
 <li>The A coefficients are sign-inverted (A_dsp = −A) so the DSP only uses multiply-accumulate and add operations.</li>
-<li>Q31 and Q15: each coefficient is stored multiplied by 2<sup>shift</sup> (above, B0 = 0.27097 is stored as 0.54195 with shift 1), with one common shift for the A terms and one for the B terms. The generated library applies these shifts.</li>
+<li>Q31 (and legacy Q15): each coefficient is stored multiplied by 2<sup>shift</sup> (above, B0 = 0.27097 is stored as 0.54195 with shift 1), with one common shift for the A terms and one for the B terms. The generated library applies these shifts.</li>
 <li>Float: coefficients are written with 9 significant digits, enough to reproduce each 32-bit float value exactly, e.g. <code>(float) 0.635049759</code>.</li>
 </ul>
 </li>

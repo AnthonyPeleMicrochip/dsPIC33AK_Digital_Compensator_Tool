@@ -12,7 +12,14 @@ g { color: Green }
 This tool can be used from a GUI or from the command line. Click below for the GUI User's Guide:
 [Link to GUI User&#39;s Guide](./compensator_tool/FILTER_CONFIG_GUI_DOCUMENTATION.md)
 
-# *Digital Compensator Tool User's Guide*
+# *dsPIC33A Digital Compensator Tool User's Guide*
+
+**Compensator calculation and library code generator for dsPIC33A 32-bit DSCs, in Q31 fixed-point or 32-bit floating-point format, for nPnZ compensators from 1P1Z up to 6P6Z.**
+
+From the pole and zero frequencies of an analog compensator design, the tool:
+
+- computes the discrete-time (Z-domain) IIR filter coefficients in **Q31** or **float** format, and plots the analog and digital Bode responses;
+- generates the ready-to-build **dsPIC33A compensator library** source code for the selected filter type (**1P1Z, 2P2Z, 3P3Z, 4P4Z, 5P5Z or 6P6Z**): C and assembly files for Q31, C files for float.
 
 ## *Getting Started: Your First Compensator with the GUI (Q31 Example)*
 
@@ -144,7 +151,7 @@ the control interrupt.
 
 ## *Summary*
 
-This tool converts analog (S-domain) compensator designs into discrete-time (Z-domain) IIR filters for dsPIC33 DSC software.
+This tool is a compensator calculation and library code generator dedicated to dsPIC33A 32-bit DSCs. It converts analog (S-domain) compensator designs into discrete-time (Z-domain) IIR filters from 1P1Z up to 6P6Z, and generates the matching dsPIC33A library code in Q31 fixed-point or 32-bit floating-point format.
 The compensator is described in a `JSON` configuration file as an integrator pole, zeros and poles, with their frequencies in Hz.
 The tool provides two scripts, both driven by the same `JSON` file and both callable from the GUI:
 
@@ -154,11 +161,11 @@ The tool provides two scripts, both driven by the same `JSON` file and both call
      - In the digital domain (bilinear transform)
      - With and without phase erosion (calculation delay seen by the loop as a loss of phase)
      - With the open-loop response (plant + compensator) when plant data is given
-   - A C `header file` declaring the coefficients of the equivalent IIR filter in:
-     - Floating point format `(float)`
+   - A C `header file` declaring the coefficients of the equivalent IIR filter in one of the two dsPIC33A formats:
      - 32-bit fractional fixed point format Q31 `(int32_t)` with dual bit-shift scaling (one scaler for A terms, one for B terms)
-     - 16-bit fractional fixed point format Q15 `(int16_t)` with dual bit-shift scaling
-2. `_code_generators/generate_compensator.py` generates the compensator library source files (`.c`, `.h`, plus `.s` for Q31) from C templates, for FLOAT and Q31 formats and 1P1Z to 6P6Z filter types. The generated `.c` includes the coefficient header.
+     - 32-bit floating point format `(float)`
+     - (Legacy: the script can still write a 16-bit Q15 `(int16_t)` coefficient header, but there is no dsPIC33A library for it.)
+2. `_code_generators/generate_compensator.py` generates the dsPIC33A compensator library source files (`.c`, `.h`, plus `.s` for Q31) from C templates, for the Q31 and FLOAT formats and the 1P1Z to 6P6Z filter types. The generated `.c` includes the coefficient header.
 
 To design several compensators, create one `JSON` file per compensator in the same `compensator_tool` folder, each with its own `name` and file names.
 
@@ -251,7 +258,7 @@ Example (configuration of the Q31 example project):
 | `BODE_PLOT_NB_POINTS` | Yes | Number of Bode plot points. No effect on the coefficients. |
 | `SAMPLING_FREQUENCY_HZ` | Yes | Rate at which the compensator is executed, used for the bilinear transform. |
 | `ESTIMATED_DIGITAL_FILTER_TIME_DELAY_IN_S`, `ESTIMATED_ADC_TRIGGER_POINT_DELAY` | Yes | Calculation delay Td and ADC trigger delay Tadc, used for the "with erosion" phase curves only: phase − 360·f·Td·(Ts − Tadc)/Ts. |
-| `coefficient_format` | Yes | `float` (or `FLOAT`), `Q31` or `Q15`, case-insensitive. All three are supported for the coefficient header; library templates exist for `FLOAT` and `Q31` only. |
+| `coefficient_format` | Yes | `Q31` or `float` (or `FLOAT`), case-insensitive: the two dsPIC33A library formats. `Q15` is still accepted for a legacy coefficient header only; there is no Q15 library. |
 | `Integrator_pole` | Yes | Exactly one entry: the pole at origin. Its frequency fP0 is where the integrator alone has 0 dB gain, so it sets the compensator gain. |
 | `Zeros`, `Poles` | Yes | n-1 entries each for an nPnZ filter (the bilinear transform adds the n-th zero). |
 
@@ -286,7 +293,7 @@ Example (configuration of the Q31 example project):
   ```
 
   - The A coefficients are sign-inverted (A_dsp = −A) so the DSP only uses multiply-accumulate and add operations.
-  - Q31 and Q15: each coefficient is stored multiplied by 2<sup>shift</sup> (above, B0 = 0.27097 is stored as 0.54195 with shift 1), with one common shift for the A terms and one for the B terms. The generated library applies these shifts.
+  - Q31 (and legacy Q15): each coefficient is stored multiplied by 2<sup>shift</sup> (above, B0 = 0.27097 is stored as 0.54195 with shift 1), with one common shift for the A terms and one for the B terms. The generated library applies these shifts.
   - Float: coefficients are written with 9 significant digits, enough to reproduce each 32-bit float value exactly, e.g. `(float) 0.635049759`.
 
 - **Console output** summarizing the filter, the analog and digital transfer functions, the A/B coefficients and the generated header content.
